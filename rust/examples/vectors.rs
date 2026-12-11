@@ -2,7 +2,7 @@
 //! which the Dart, Swift and WebAssembly tests must open. The keys are new on
 //! every run and protect nothing.
 
-use chat_crypto::olm::OlmAccount;
+use open_vodozemac::olm::OlmAccount;
 use serde_json::json;
 
 const PRE_KEY_PLAINTEXT: &str = r#"{"call":"c-1","key":"q83vEjRWeJA","from":"Zoë"}"#;

@@ -1,28 +1,28 @@
 //! The C functions behind the Swift entry point, called as Swift calls them.
 #![cfg(feature = "swift")]
 
-use chat_crypto::olm::OlmAccount;
-use chat_crypto::swift::{
-    ChatCryptoBytes, chat_crypto_account_create_inbound_session, chat_crypto_bytes_free,
-    chat_crypto_session_decrypt,
+use open_vodozemac::olm::OlmAccount;
+use open_vodozemac::swift::{
+    OpenVodozemacBytes, open_vodozemac_account_create_inbound_session, open_vodozemac_bytes_free,
+    open_vodozemac_session_decrypt,
 };
 
-fn empty() -> ChatCryptoBytes {
-    ChatCryptoBytes {
+fn empty() -> OpenVodozemacBytes {
+    OpenVodozemacBytes {
         data: std::ptr::null_mut(),
         len: 0,
     }
 }
 
 /// Copies the bytes out as text and frees them.
-fn take(bytes: ChatCryptoBytes) -> String {
+fn take(bytes: OpenVodozemacBytes) -> String {
     let text = if bytes.data.is_null() {
         String::new()
     } else {
         String::from_utf8(unsafe { std::slice::from_raw_parts(bytes.data, bytes.len) }.to_vec())
             .unwrap()
     };
-    unsafe { chat_crypto_bytes_free(bytes) };
+    unsafe { open_vodozemac_bytes_free(bytes) };
     text
 }
 
@@ -34,7 +34,7 @@ fn inbound(
 ) -> (i32, [String; 3]) {
     let (mut plaintext, mut session, mut account) = (empty(), empty(), empty());
     let status = unsafe {
-        chat_crypto_account_create_inbound_session(
+        open_vodozemac_account_create_inbound_session(
             account_pickle.as_ptr(),
             account_pickle.len(),
             key.as_ptr(),
@@ -59,7 +59,7 @@ fn decrypt(
 ) -> (i32, [String; 2]) {
     let (mut plaintext, mut session) = (empty(), empty());
     let status = unsafe {
-        chat_crypto_session_decrypt(
+        open_vodozemac_session_decrypt(
             session_pickle.as_ptr(),
             session_pickle.len(),
             key.as_ptr(),
@@ -127,7 +127,7 @@ fn failures_are_status_codes_with_nothing_returned() {
 
     let mut plaintext = empty();
     let status = unsafe {
-        chat_crypto_session_decrypt(
+        open_vodozemac_session_decrypt(
             std::ptr::null(),
             5,
             key.as_ptr(),

@@ -76,7 +76,7 @@ jobs:
       - run: flutter test
         working-directory: flutter
         env:
-          CHAT_CRYPTO_VECTORS: ${{ runner.temp }}/vectors.json
+          OPEN_VODOZEMAC_VECTORS: ${{ runner.temp }}/vectors.json
 
   swift:
     name: Swift entry point
@@ -91,9 +91,9 @@ jobs:
           cargo run --release --features swift --example vectors > "$RUNNER_TEMP/vectors.json"
       - name: Open the vectors from Swift
         run: |
-          swiftc -O -import-objc-header flutter/ios/Classes/chat_crypto_ffi.h \
-            flutter/ios/Classes/ChatCrypto.swift flutter/ios/Tests/main.swift \
-            rust/target/release/libchat_crypto.a -o "$RUNNER_TEMP/swift-test"
+          swiftc -O -import-objc-header flutter/ios/Classes/open_vodozemac_ffi.h \
+            flutter/ios/Classes/OpenVodozemac.swift flutter/ios/Tests/main.swift \
+            rust/target/release/libopen_vodozemac.a -o "$RUNNER_TEMP/swift-test"
           "$RUNNER_TEMP/swift-test" "$RUNNER_TEMP/vectors.json"
 
   binaries:

@@ -1,9 +1,9 @@
-name: chat_crypto
+name: open_vodozemac
 description: >-
   Olm from vodozemac for Flutter on Android and iOS, through
   flutter_rust_bridge, with prebuilt native libraries.
-version: 0.1.0
-repository: https://github.com/clusterz-eu/chat-crypto
+version: 0.2.0
+repository: https://github.com/clusterz-eu/open-vodozemac
 publish_to: none
 
 environment:

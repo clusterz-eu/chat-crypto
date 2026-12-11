@@ -41,7 +41,7 @@ jobs:
         env:
           TAG: ${{ inputs.tag }}
         run: |
-          flutter create --platforms android --org eu.clusterz --project-name chat_crypto_example .
+          flutter create --platforms android --org eu.clusterz --project-name open_vodozemac_example .
           ../../.github/scripts/use-release-tag.sh "$TAG"
       - name: Enable KVM
         run: |
@@ -75,7 +75,7 @@ jobs:
         env:
           TAG: ${{ inputs.tag }}
         run: |
-          flutter create --platforms ios --org eu.clusterz --project-name chat_crypto_example .
+          flutter create --platforms ios --org eu.clusterz --project-name open_vodozemac_example .
           ../../.github/scripts/use-release-tag.sh "$TAG"
       - name: Run the round trip on a simulator
         working-directory: flutter/example
@@ -101,7 +101,7 @@ jobs:
         env:
           TAG: ${{ inputs.tag }}
         run: |
-          tarball="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/chat-crypto-${TAG#v}.tgz"
+          tarball="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/open-vodozemac-${TAG#v}.tgz"
           echo "TARBALL=$tarball" >> "$GITHUB_ENV"
           mkdir "$RUNNER_TEMP/node"
           cd "$RUNNER_TEMP/node"

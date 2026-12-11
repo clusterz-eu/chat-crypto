@@ -12,7 +12,7 @@ use wasm_bindgen::prelude::*;
 
 use crate::olm;
 
-fn thrown(error: olm::ChatCryptoError) -> JsError {
+fn thrown(error: olm::OpenVodozemacError) -> JsError {
     JsError::new(&error.to_string())
 }
 

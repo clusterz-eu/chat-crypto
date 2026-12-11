@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds libchat_crypto.so for arm64-v8a, armeabi-v7a and x86_64 into
-# dist/chat-crypto-android-<version>.zip. Needs cargo-ndk, an Android NDK in
+# Builds libopen_vodozemac.so for arm64-v8a, armeabi-v7a and x86_64 into
+# dist/open-vodozemac-android-<version>.zip. Needs cargo-ndk, an Android NDK in
 # ANDROID_NDK_HOME and the three Android Rust targets.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -21,8 +21,8 @@ for abi in arm64-v8a x86_64; do
       echo "$abi: a LOAD segment is aligned to $align bytes, not 16 KB" >&2
       exit 1
     fi
-  done < <("$readelf" -lW "$out/jniLibs/$abi/libchat_crypto.so" | awk '$1 == "LOAD" { print $NF }')
+  done < <("$readelf" -lW "$out/jniLibs/$abi/libopen_vodozemac.so" | awk '$1 == "LOAD" { print $NF }')
 done
 
-(cd "$out" && zip -qr "../../dist/chat-crypto-android-$version.zip" jniLibs)
-echo "dist/chat-crypto-android-$version.zip"
+(cd "$out" && zip -qr "../../dist/open-vodozemac-android-$version.zip" jniLibs)
+echo "dist/open-vodozemac-android-$version.zip"

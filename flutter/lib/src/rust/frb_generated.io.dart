@@ -10,8 +10,8 @@ import 'frb_generated.dart';
 import 'olm.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
-abstract class ChatCryptoApiImplPlatform extends BaseApiImpl<ChatCryptoWire> {
-  ChatCryptoApiImplPlatform({
+abstract class OpenVodozemacApiImplPlatform extends BaseApiImpl<OpenVodozemacWire> {
+  OpenVodozemacApiImplPlatform({
     required super.handler,
     required super.wire,
     required super.generalizedFrbRustBinding,
@@ -84,7 +84,7 @@ abstract class ChatCryptoApiImplPlatform extends BaseApiImpl<ChatCryptoWire> {
   OneTimeKey dco_decode_box_autoadd_one_time_key(dynamic raw);
 
   @protected
-  ChatCryptoError dco_decode_chat_crypto_error(dynamic raw);
+  OpenVodozemacError dco_decode_open_vodozemac_error(dynamic raw);
 
   @protected
   int dco_decode_i_32(dynamic raw);
@@ -186,7 +186,7 @@ abstract class ChatCryptoApiImplPlatform extends BaseApiImpl<ChatCryptoWire> {
   OneTimeKey sse_decode_box_autoadd_one_time_key(SseDeserializer deserializer);
 
   @protected
-  ChatCryptoError sse_decode_chat_crypto_error(SseDeserializer deserializer);
+  OpenVodozemacError sse_decode_open_vodozemac_error(SseDeserializer deserializer);
 
   @protected
   int sse_decode_i_32(SseDeserializer deserializer);
@@ -301,8 +301,8 @@ abstract class ChatCryptoApiImplPlatform extends BaseApiImpl<ChatCryptoWire> {
   );
 
   @protected
-  void sse_encode_chat_crypto_error(
-    ChatCryptoError self,
+  void sse_encode_open_vodozemac_error(
+    OpenVodozemacError self,
     SseSerializer serializer,
   );
 
@@ -361,16 +361,16 @@ abstract class ChatCryptoApiImplPlatform extends BaseApiImpl<ChatCryptoWire> {
 
 // Section: wire_class
 
-class ChatCryptoWire implements BaseWire {
-  factory ChatCryptoWire.fromExternalLibrary(ExternalLibrary lib) =>
-      ChatCryptoWire(lib.ffiDynamicLibrary);
+class OpenVodozemacWire implements BaseWire {
+  factory OpenVodozemacWire.fromExternalLibrary(ExternalLibrary lib) =>
+      OpenVodozemacWire(lib.ffiDynamicLibrary);
 
   /// Holds the symbol lookup function.
   final ffi.Pointer<T> Function<T extends ffi.NativeType>(String symbolName)
   _lookup;
 
   /// The symbols are looked up in [dynamicLibrary].
-  ChatCryptoWire(ffi.DynamicLibrary dynamicLibrary)
+  OpenVodozemacWire(ffi.DynamicLibrary dynamicLibrary)
     : _lookup = dynamicLibrary.lookup;
 
   void
@@ -384,7 +384,7 @@ class ChatCryptoWire implements BaseWire {
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccountPtr =
       _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
-        'frbgen_chat_crypto_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount',
+        'frbgen_open_vodozemac_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount',
       );
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount =
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccountPtr
@@ -401,7 +401,7 @@ class ChatCryptoWire implements BaseWire {
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccountPtr =
       _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
-        'frbgen_chat_crypto_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount',
+        'frbgen_open_vodozemac_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount',
       );
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount =
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccountPtr
@@ -418,7 +418,7 @@ class ChatCryptoWire implements BaseWire {
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSessionPtr =
       _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
-        'frbgen_chat_crypto_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession',
+        'frbgen_open_vodozemac_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession',
       );
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession =
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSessionPtr
@@ -435,7 +435,7 @@ class ChatCryptoWire implements BaseWire {
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSessionPtr =
       _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
-        'frbgen_chat_crypto_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession',
+        'frbgen_open_vodozemac_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession',
       );
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession =
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSessionPtr

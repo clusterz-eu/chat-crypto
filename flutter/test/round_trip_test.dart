@@ -1,12 +1,12 @@
 import 'dart:typed_data';
 
-import 'package:chat_crypto/chat_crypto.dart';
+import 'package:open_vodozemac/open_vodozemac.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Runs on the host against the library built in ../rust, and on a phone or
 /// simulator through example/integration_test against the release binaries.
 void main() {
-  setUpAll(ChatCrypto.init);
+  setUpAll(OpenVodozemac.init);
 
   final pickleKey = Uint8List.fromList(List.generate(32, (i) => i));
 
@@ -99,14 +99,14 @@ void main() {
     );
   });
 
-  test('failures throw ChatCryptoError', () {
+  test('failures throw OpenVodozemacError', () {
     expect(
       () => OlmAccount.fromPickle(pickle: 'not a pickle', pickleKey: pickleKey),
-      throwsA(ChatCryptoError.pickle),
+      throwsA(OpenVodozemacError.pickle),
     );
     expect(
       () => OlmAccount().pickle(pickleKey: Uint8List(31)),
-      throwsA(ChatCryptoError.pickleKeyLength),
+      throwsA(OpenVodozemacError.pickleKeyLength),
     );
   });
 }

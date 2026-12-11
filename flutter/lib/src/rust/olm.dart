@@ -14,7 +14,7 @@ bool verifySignature({
   required String signingKey,
   required String message,
   required String signature,
-}) => ChatCrypto.instance.api.crateOlmVerifySignature(
+}) => OpenVodozemac.instance.api.crateOlmVerifySignature(
   signingKey: signingKey,
   message: message,
   signature: signature,
@@ -49,7 +49,7 @@ abstract class OlmAccount implements RustOpaqueInterface {
   static OlmAccount fromPickle({
     required String pickle,
     required List<int> pickleKey,
-  }) => ChatCrypto.instance.api.crateOlmOlmAccountFromPickle(
+  }) => OpenVodozemac.instance.api.crateOlmOlmAccountFromPickle(
     pickle: pickle,
     pickleKey: pickleKey,
   );
@@ -71,7 +71,7 @@ abstract class OlmAccount implements RustOpaqueInterface {
   int maxNumberOfOneTimeKeys();
 
   /// Creates an account with new identity keys.
-  factory OlmAccount() => ChatCrypto.instance.api.crateOlmOlmAccountNew();
+  factory OlmAccount() => OpenVodozemac.instance.api.crateOlmOlmAccountNew();
 
   /// The one-time keys not yet marked as published, oldest first.
   List<OneTimeKey> oneTimeKeys();
@@ -95,7 +95,7 @@ abstract class OlmSession implements RustOpaqueInterface {
   static OlmSession fromPickle({
     required String pickle,
     required List<int> pickleKey,
-  }) => ChatCrypto.instance.api.crateOlmOlmSessionFromPickle(
+  }) => OpenVodozemac.instance.api.crateOlmOlmSessionFromPickle(
     pickle: pickle,
     pickleKey: pickleKey,
   );
@@ -112,7 +112,7 @@ abstract class OlmSession implements RustOpaqueInterface {
 
 /// What failed. The text names the failure and never holds key material or
 /// message content, so it is safe to log.
-enum ChatCryptoError {
+enum OpenVodozemacError {
   pickleKeyLength,
   pickle,
   key,

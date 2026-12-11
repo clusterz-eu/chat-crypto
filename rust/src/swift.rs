@@ -1,16 +1,16 @@
-//! The C functions behind the Swift entry point (`ChatCrypto.swift`), so an
+//! The C functions behind the Swift entry point (`OpenVodozemac.swift`), so an
 //! iOS PushKit handler can open an Olm message before Flutter has started.
 //!
 //! Text crosses as UTF-8 bytes with a length. Every buffer handed back is
-//! owned by this library and freed with [`chat_crypto_bytes_free`]. A status
-//! of 0 is success; the codes are listed in `chat_crypto_ffi.h`.
+//! owned by this library and freed with [`open_vodozemac_bytes_free`]. A status
+//! of 0 is success; the codes are listed in `open_vodozemac_ffi.h`.
 
 // C takes each buffer as a pointer and a length, which doubles the arguments.
 #![allow(clippy::too_many_arguments)]
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
-use crate::olm::{ChatCryptoError, OlmAccount, OlmSession};
+use crate::olm::{OlmAccount, OlmSession, OpenVodozemacError};
 
 const OK: i32 = 0;
 const INVALID_ARGUMENT: i32 = 100;
@@ -18,12 +18,12 @@ const PANIC: i32 = 101;
 
 /// Bytes owned by this library.
 #[repr(C)]
-pub struct ChatCryptoBytes {
+pub struct OpenVodozemacBytes {
     pub data: *mut u8,
     pub len: usize,
 }
 
-impl ChatCryptoBytes {
+impl OpenVodozemacBytes {
     const EMPTY: Self = Self {
         data: std::ptr::null_mut(),
         len: 0,
@@ -39,16 +39,16 @@ impl ChatCryptoBytes {
     }
 }
 
-fn status(error: ChatCryptoError) -> i32 {
+fn status(error: OpenVodozemacError) -> i32 {
     match error {
-        ChatCryptoError::PickleKeyLength => 1,
-        ChatCryptoError::Pickle => 2,
-        ChatCryptoError::Key => 3,
-        ChatCryptoError::Message => 4,
-        ChatCryptoError::Decryption => 5,
-        ChatCryptoError::SessionCreation => 6,
-        ChatCryptoError::Utf8 => 7,
-        ChatCryptoError::Encryption => 8,
+        OpenVodozemacError::PickleKeyLength => 1,
+        OpenVodozemacError::Pickle => 2,
+        OpenVodozemacError::Key => 3,
+        OpenVodozemacError::Message => 4,
+        OpenVodozemacError::Decryption => 5,
+        OpenVodozemacError::SessionCreation => 6,
+        OpenVodozemacError::Utf8 => 7,
+        OpenVodozemacError::Encryption => 8,
     }
 }
 
@@ -78,19 +78,19 @@ unsafe fn text(data: *const u8, len: usize) -> Result<String, i32> {
 /// # Safety
 /// Each output pointer must be valid for one write.
 unsafe fn run<const N: usize>(
-    outputs: [*mut ChatCryptoBytes; N],
+    outputs: [*mut OpenVodozemacBytes; N],
     body: impl FnOnce() -> Result<[String; N], i32>,
 ) -> i32 {
     if outputs.iter().any(|output| output.is_null()) {
         return INVALID_ARGUMENT;
     }
     for output in outputs {
-        unsafe { output.write(ChatCryptoBytes::EMPTY) };
+        unsafe { output.write(OpenVodozemacBytes::EMPTY) };
     }
     match catch_unwind(AssertUnwindSafe(body)) {
         Ok(Ok(values)) => {
             for (output, value) in outputs.into_iter().zip(values) {
-                unsafe { output.write(ChatCryptoBytes::from_string(value)) };
+                unsafe { output.write(OpenVodozemacBytes::from_string(value)) };
             }
             OK
         }
@@ -104,7 +104,7 @@ unsafe fn run<const N: usize>(
 /// # Safety
 /// `bytes` must have come from this library and not have been freed.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn chat_crypto_bytes_free(bytes: ChatCryptoBytes) {
+pub unsafe extern "C" fn open_vodozemac_bytes_free(bytes: OpenVodozemacBytes) {
     if !bytes.data.is_null() {
         drop(unsafe { Box::from_raw(std::ptr::slice_from_raw_parts_mut(bytes.data, bytes.len)) });
     }
@@ -118,7 +118,7 @@ pub unsafe extern "C" fn chat_crypto_bytes_free(bytes: ChatCryptoBytes) {
 /// Each input must be valid for reads of its length, or be null with length
 /// 0; each output must be valid for one write.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn chat_crypto_session_decrypt(
+pub unsafe extern "C" fn open_vodozemac_session_decrypt(
     session_pickle: *const u8,
     session_pickle_len: usize,
     pickle_key: *const u8,
@@ -126,8 +126,8 @@ pub unsafe extern "C" fn chat_crypto_session_decrypt(
     message_type: u32,
     ciphertext: *const u8,
     ciphertext_len: usize,
-    plaintext: *mut ChatCryptoBytes,
-    session_pickle_out: *mut ChatCryptoBytes,
+    plaintext: *mut OpenVodozemacBytes,
+    session_pickle_out: *mut OpenVodozemacBytes,
 ) -> i32 {
     unsafe {
         run([plaintext, session_pickle_out], || {
@@ -151,9 +151,9 @@ pub unsafe extern "C" fn chat_crypto_session_decrypt(
 /// without the one-time key the message used, both pickled under the same key.
 ///
 /// # Safety
-/// As for [`chat_crypto_session_decrypt`].
+/// As for [`open_vodozemac_session_decrypt`].
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn chat_crypto_account_create_inbound_session(
+pub unsafe extern "C" fn open_vodozemac_account_create_inbound_session(
     account_pickle: *const u8,
     account_pickle_len: usize,
     pickle_key: *const u8,
@@ -162,9 +162,9 @@ pub unsafe extern "C" fn chat_crypto_account_create_inbound_session(
     identity_key_len: usize,
     pre_key_message: *const u8,
     pre_key_message_len: usize,
-    plaintext: *mut ChatCryptoBytes,
-    session_pickle_out: *mut ChatCryptoBytes,
-    account_pickle_out: *mut ChatCryptoBytes,
+    plaintext: *mut OpenVodozemacBytes,
+    session_pickle_out: *mut OpenVodozemacBytes,
+    account_pickle_out: *mut OpenVodozemacBytes,
 ) -> i32 {
     unsafe {
         run([plaintext, session_pickle_out, account_pickle_out], || {

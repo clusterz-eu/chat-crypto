@@ -75,7 +75,7 @@ fn wire__crate__olm__OlmAccount_create_inbound_session_impl(
             let api_identity_key = <String>::sse_decode(&mut deserializer);
             let api_pre_key_message = <String>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, crate::olm::ChatCryptoError>((move || {
+            transform_result_sse::<_, crate::olm::OpenVodozemacError>((move || {
                 let mut api_that_guard = None;
                 let decode_indices_ =
                     flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
@@ -127,7 +127,7 @@ fn wire__crate__olm__OlmAccount_create_outbound_session_impl(
             let api_identity_key = <String>::sse_decode(&mut deserializer);
             let api_one_time_key = <String>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, crate::olm::ChatCryptoError>((move || {
+            transform_result_sse::<_, crate::olm::OpenVodozemacError>((move || {
                 let mut api_that_guard = None;
                 let decode_indices_ =
                     flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
@@ -271,7 +271,7 @@ fn wire__crate__olm__OlmAccount_from_pickle_impl(
             let api_pickle = <String>::sse_decode(&mut deserializer);
             let api_pickle_key = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, crate::olm::ChatCryptoError>((move || {
+            transform_result_sse::<_, crate::olm::OpenVodozemacError>((move || {
                 let output_ok = crate::olm::OlmAccount::from_pickle(api_pickle, api_pickle_key)?;
                 std::result::Result::Ok(output_ok)
             })())
@@ -620,7 +620,7 @@ fn wire__crate__olm__OlmAccount_pickle_impl(
             >>::sse_decode(&mut deserializer);
             let api_pickle_key = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, crate::olm::ChatCryptoError>((move || {
+            transform_result_sse::<_, crate::olm::OpenVodozemacError>((move || {
                 let mut api_that_guard = None;
                 let decode_indices_ =
                     flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
@@ -716,7 +716,7 @@ fn wire__crate__olm__OlmSession_decrypt_impl(
             let api_message_type = <u32>::sse_decode(&mut deserializer);
             let api_ciphertext = <String>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, crate::olm::ChatCryptoError>((move || {
+            transform_result_sse::<_, crate::olm::OpenVodozemacError>((move || {
                 let mut api_that_guard = None;
                 let decode_indices_ =
                     flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
@@ -767,7 +767,7 @@ fn wire__crate__olm__OlmSession_encrypt_impl(
             >>::sse_decode(&mut deserializer);
             let api_plaintext = <String>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, crate::olm::ChatCryptoError>((move || {
+            transform_result_sse::<_, crate::olm::OpenVodozemacError>((move || {
                 let mut api_that_guard = None;
                 let decode_indices_ =
                     flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
@@ -813,7 +813,7 @@ fn wire__crate__olm__OlmSession_from_pickle_impl(
             let api_pickle = <String>::sse_decode(&mut deserializer);
             let api_pickle_key = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, crate::olm::ChatCryptoError>((move || {
+            transform_result_sse::<_, crate::olm::OpenVodozemacError>((move || {
                 let output_ok = crate::olm::OlmSession::from_pickle(api_pickle, api_pickle_key)?;
                 std::result::Result::Ok(output_ok)
             })())
@@ -894,7 +894,7 @@ fn wire__crate__olm__OlmSession_pickle_impl(
             >>::sse_decode(&mut deserializer);
             let api_pickle_key = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
-            transform_result_sse::<_, crate::olm::ChatCryptoError>((move || {
+            transform_result_sse::<_, crate::olm::OpenVodozemacError>((move || {
                 let mut api_that_guard = None;
                 let decode_indices_ =
                     flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
@@ -1064,20 +1064,20 @@ impl SseDecode for bool {
     }
 }
 
-impl SseDecode for crate::olm::ChatCryptoError {
+impl SseDecode for crate::olm::OpenVodozemacError {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
-            0 => crate::olm::ChatCryptoError::PickleKeyLength,
-            1 => crate::olm::ChatCryptoError::Pickle,
-            2 => crate::olm::ChatCryptoError::Key,
-            3 => crate::olm::ChatCryptoError::Message,
-            4 => crate::olm::ChatCryptoError::Decryption,
-            5 => crate::olm::ChatCryptoError::SessionCreation,
-            6 => crate::olm::ChatCryptoError::Utf8,
-            7 => crate::olm::ChatCryptoError::Encryption,
-            _ => unreachable!("Invalid variant for ChatCryptoError: {}", inner),
+            0 => crate::olm::OpenVodozemacError::PickleKeyLength,
+            1 => crate::olm::OpenVodozemacError::Pickle,
+            2 => crate::olm::OpenVodozemacError::Key,
+            3 => crate::olm::OpenVodozemacError::Message,
+            4 => crate::olm::OpenVodozemacError::Decryption,
+            5 => crate::olm::OpenVodozemacError::SessionCreation,
+            6 => crate::olm::OpenVodozemacError::Utf8,
+            7 => crate::olm::OpenVodozemacError::Encryption,
+            _ => unreachable!("Invalid variant for OpenVodozemacError: {}", inner),
         };
     }
 }
@@ -1278,7 +1278,7 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<OlmSession>> for OlmSession {
 }
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::olm::ChatCryptoError {
+impl flutter_rust_bridge::IntoDart for crate::olm::OpenVodozemacError {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
             Self::PickleKeyLength => 0.into_dart(),
@@ -1293,11 +1293,14 @@ impl flutter_rust_bridge::IntoDart for crate::olm::ChatCryptoError {
         }
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::olm::ChatCryptoError {}
-impl flutter_rust_bridge::IntoIntoDart<crate::olm::ChatCryptoError>
-    for crate::olm::ChatCryptoError
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::olm::OpenVodozemacError
 {
-    fn into_into_dart(self) -> crate::olm::ChatCryptoError {
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::olm::OpenVodozemacError>
+    for crate::olm::OpenVodozemacError
+{
+    fn into_into_dart(self) -> crate::olm::OpenVodozemacError {
         self
     }
 }
@@ -1400,19 +1403,19 @@ impl SseEncode for bool {
     }
 }
 
-impl SseEncode for crate::olm::ChatCryptoError {
+impl SseEncode for crate::olm::OpenVodozemacError {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(
             match self {
-                crate::olm::ChatCryptoError::PickleKeyLength => 0,
-                crate::olm::ChatCryptoError::Pickle => 1,
-                crate::olm::ChatCryptoError::Key => 2,
-                crate::olm::ChatCryptoError::Message => 3,
-                crate::olm::ChatCryptoError::Decryption => 4,
-                crate::olm::ChatCryptoError::SessionCreation => 5,
-                crate::olm::ChatCryptoError::Utf8 => 6,
-                crate::olm::ChatCryptoError::Encryption => 7,
+                crate::olm::OpenVodozemacError::PickleKeyLength => 0,
+                crate::olm::OpenVodozemacError::Pickle => 1,
+                crate::olm::OpenVodozemacError::Key => 2,
+                crate::olm::OpenVodozemacError::Message => 3,
+                crate::olm::OpenVodozemacError::Decryption => 4,
+                crate::olm::OpenVodozemacError::SessionCreation => 5,
+                crate::olm::OpenVodozemacError::Utf8 => 6,
+                crate::olm::OpenVodozemacError::Encryption => 7,
                 _ => {
                     unimplemented!("");
                 }
@@ -1540,28 +1543,28 @@ mod io {
     flutter_rust_bridge::frb_generated_boilerplate_io!();
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_chat_crypto_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount(
+    pub extern "C" fn frbgen_open_vodozemac_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount(
         ptr: *const std::ffi::c_void,
     ) {
         MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<OlmAccount>>::increment_strong_count(ptr as _);
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_chat_crypto_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount(
+    pub extern "C" fn frbgen_open_vodozemac_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount(
         ptr: *const std::ffi::c_void,
     ) {
         MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<OlmAccount>>::decrement_strong_count(ptr as _);
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_chat_crypto_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession(
+    pub extern "C" fn frbgen_open_vodozemac_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession(
         ptr: *const std::ffi::c_void,
     ) {
         MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<OlmSession>>::increment_strong_count(ptr as _);
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_chat_crypto_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession(
+    pub extern "C" fn frbgen_open_vodozemac_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession(
         ptr: *const std::ffi::c_void,
     ) {
         MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<OlmSession>>::decrement_strong_count(ptr as _);

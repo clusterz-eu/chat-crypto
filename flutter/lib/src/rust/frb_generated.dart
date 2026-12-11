@@ -12,16 +12,16 @@ import 'olm.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// Main entrypoint of the Rust API
-class ChatCrypto
-    extends BaseEntrypoint<ChatCryptoApi, ChatCryptoApiImpl, ChatCryptoWire> {
+class OpenVodozemac
+    extends BaseEntrypoint<OpenVodozemacApi, OpenVodozemacApiImpl, OpenVodozemacWire> {
   @internal
-  static final instance = ChatCrypto._();
+  static final instance = OpenVodozemac._();
 
-  ChatCrypto._();
+  OpenVodozemac._();
 
   /// Initialize flutter_rust_bridge
   static Future<void> init({
-    ChatCryptoApi? api,
+    OpenVodozemacApi? api,
     BaseHandler? handler,
     ExternalLibrary? externalLibrary,
     bool forceSameCodegenVersion = true,
@@ -36,7 +36,7 @@ class ChatCrypto
 
   /// Initialize flutter_rust_bridge in mock mode.
   /// No libraries for FFI are loaded.
-  static void initMock({required ChatCryptoApi api}) {
+  static void initMock({required OpenVodozemacApi api}) {
     instance.initMockImpl(api: api);
   }
 
@@ -47,12 +47,12 @@ class ChatCrypto
   static void dispose() => instance.disposeImpl();
 
   @override
-  ApiImplConstructor<ChatCryptoApiImpl, ChatCryptoWire>
-  get apiImplConstructor => ChatCryptoApiImpl.new;
+  ApiImplConstructor<OpenVodozemacApiImpl, OpenVodozemacWire>
+  get apiImplConstructor => OpenVodozemacApiImpl.new;
 
   @override
-  WireConstructor<ChatCryptoWire> get wireConstructor =>
-      ChatCryptoWire.fromExternalLibrary;
+  WireConstructor<OpenVodozemacWire> get wireConstructor =>
+      OpenVodozemacWire.fromExternalLibrary;
 
   @override
   Future<void> executeRustInitializers() async {}
@@ -69,14 +69,14 @@ class ChatCrypto
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
-        stem: 'chat_crypto',
+        stem: 'open_vodozemac',
         ioDirectory: '../rust/target/release/',
         webPrefix: 'pkg/',
         wasmBindgenName: 'wasm_bindgen',
       );
 }
 
-abstract class ChatCryptoApi extends BaseApi {
+abstract class OpenVodozemacApi extends BaseApi {
   (OlmSession, String) crateOlmOlmAccountCreateInboundSession({
     required OlmAccount that,
     required String identityKey,
@@ -173,9 +173,9 @@ abstract class ChatCryptoApi extends BaseApi {
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_OlmSessionPtr;
 }
 
-class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
-    implements ChatCryptoApi {
-  ChatCryptoApiImpl({
+class OpenVodozemacApiImpl extends OpenVodozemacApiImplPlatform
+    implements OpenVodozemacApi {
+  OpenVodozemacApiImpl({
     required super.handler,
     required super.wire,
     required super.generalizedFrbRustBinding,
@@ -203,7 +203,7 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
         codec: SseCodec(
           decodeSuccessData:
               sse_decode_record_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_olm_session_string,
-          decodeErrorData: sse_decode_chat_crypto_error,
+          decodeErrorData: sse_decode_open_vodozemac_error,
         ),
         constMeta: kCrateOlmOlmAccountCreateInboundSessionConstMeta,
         argValues: [that, identityKey, preKeyMessage],
@@ -239,7 +239,7 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
         codec: SseCodec(
           decodeSuccessData:
               sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession,
-          decodeErrorData: sse_decode_chat_crypto_error,
+          decodeErrorData: sse_decode_open_vodozemac_error,
         ),
         constMeta: kCrateOlmOlmAccountCreateOutboundSessionConstMeta,
         argValues: [that, identityKey, oneTimeKey],
@@ -328,7 +328,7 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
         codec: SseCodec(
           decodeSuccessData:
               sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmAccount,
-          decodeErrorData: sse_decode_chat_crypto_error,
+          decodeErrorData: sse_decode_open_vodozemac_error,
         ),
         constMeta: kCrateOlmOlmAccountFromPickleConstMeta,
         argValues: [pickle, pickleKey],
@@ -562,7 +562,7 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
-          decodeErrorData: sse_decode_chat_crypto_error,
+          decodeErrorData: sse_decode_open_vodozemac_error,
         ),
         constMeta: kCrateOlmOlmAccountPickleConstMeta,
         argValues: [that, pickleKey],
@@ -628,7 +628,7 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
-          decodeErrorData: sse_decode_chat_crypto_error,
+          decodeErrorData: sse_decode_open_vodozemac_error,
         ),
         constMeta: kCrateOlmOlmSessionDecryptConstMeta,
         argValues: [that, messageType, ciphertext],
@@ -660,7 +660,7 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_olm_message,
-          decodeErrorData: sse_decode_chat_crypto_error,
+          decodeErrorData: sse_decode_open_vodozemac_error,
         ),
         constMeta: kCrateOlmOlmSessionEncryptConstMeta,
         argValues: [that, plaintext],
@@ -690,7 +690,7 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
         codec: SseCodec(
           decodeSuccessData:
               sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOlmSession,
-          decodeErrorData: sse_decode_chat_crypto_error,
+          decodeErrorData: sse_decode_open_vodozemac_error,
         ),
         constMeta: kCrateOlmOlmSessionFromPickleConstMeta,
         argValues: [pickle, pickleKey],
@@ -752,7 +752,7 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
-          decodeErrorData: sse_decode_chat_crypto_error,
+          decodeErrorData: sse_decode_open_vodozemac_error,
         ),
         constMeta: kCrateOlmOlmSessionPickleConstMeta,
         argValues: [that, pickleKey],
@@ -933,9 +933,9 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
   }
 
   @protected
-  ChatCryptoError dco_decode_chat_crypto_error(dynamic raw) {
+  OpenVodozemacError dco_decode_open_vodozemac_error(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return ChatCryptoError.values[raw as int];
+    return OpenVodozemacError.values[raw as int];
   }
 
   @protected
@@ -1162,10 +1162,10 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
   }
 
   @protected
-  ChatCryptoError sse_decode_chat_crypto_error(SseDeserializer deserializer) {
+  OpenVodozemacError sse_decode_open_vodozemac_error(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
-    return ChatCryptoError.values[inner];
+    return OpenVodozemacError.values[inner];
   }
 
   @protected
@@ -1400,8 +1400,8 @@ class ChatCryptoApiImpl extends ChatCryptoApiImplPlatform
   }
 
   @protected
-  void sse_encode_chat_crypto_error(
-    ChatCryptoError self,
+  void sse_encode_open_vodozemac_error(
+    OpenVodozemacError self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -1532,11 +1532,11 @@ class OlmAccountImpl extends RustOpaque implements OlmAccount {
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount:
-        ChatCrypto.instance.api.rust_arc_increment_strong_count_OlmAccount,
+        OpenVodozemac.instance.api.rust_arc_increment_strong_count_OlmAccount,
     rustArcDecrementStrongCount:
-        ChatCrypto.instance.api.rust_arc_decrement_strong_count_OlmAccount,
+        OpenVodozemac.instance.api.rust_arc_decrement_strong_count_OlmAccount,
     rustArcDecrementStrongCountPtr:
-        ChatCrypto.instance.api.rust_arc_decrement_strong_count_OlmAccountPtr,
+        OpenVodozemac.instance.api.rust_arc_decrement_strong_count_OlmAccountPtr,
   );
 
   /// Opens a pre-key message from the device whose identity key is given.
@@ -1546,7 +1546,7 @@ class OlmAccountImpl extends RustOpaque implements OlmAccount {
   (OlmSession, String) createInboundSession({
     required String identityKey,
     required String preKeyMessage,
-  }) => ChatCrypto.instance.api.crateOlmOlmAccountCreateInboundSession(
+  }) => OpenVodozemac.instance.api.crateOlmOlmAccountCreateInboundSession(
     that: this,
     identityKey: identityKey,
     preKeyMessage: preKeyMessage,
@@ -1558,7 +1558,7 @@ class OlmAccountImpl extends RustOpaque implements OlmAccount {
   OlmSession createOutboundSession({
     required String identityKey,
     required String oneTimeKey,
-  }) => ChatCrypto.instance.api.crateOlmOlmAccountCreateOutboundSession(
+  }) => OpenVodozemac.instance.api.crateOlmOlmAccountCreateOutboundSession(
     that: this,
     identityKey: identityKey,
     oneTimeKey: oneTimeKey,
@@ -1566,43 +1566,43 @@ class OlmAccountImpl extends RustOpaque implements OlmAccount {
 
   /// The fallback key, if it is not yet marked as published.
   OneTimeKey? fallbackKey() =>
-      ChatCrypto.instance.api.crateOlmOlmAccountFallbackKey(that: this);
+      OpenVodozemac.instance.api.crateOlmOlmAccountFallbackKey(that: this);
 
   /// Forgets the previous fallback key. Returns whether there was one.
   bool forgetFallbackKey() =>
-      ChatCrypto.instance.api.crateOlmOlmAccountForgetFallbackKey(that: this);
+      OpenVodozemac.instance.api.crateOlmOlmAccountForgetFallbackKey(that: this);
 
   /// Generates a fallback key, used when another device finds no one-time
   /// key left. The account keeps the previous one until it is forgotten.
   void generateFallbackKey() =>
-      ChatCrypto.instance.api.crateOlmOlmAccountGenerateFallbackKey(that: this);
+      OpenVodozemac.instance.api.crateOlmOlmAccountGenerateFallbackKey(that: this);
 
   /// Generates `count` one-time keys. The account holds a limited number and
   /// drops the oldest to make room.
-  void generateOneTimeKeys({required int count}) => ChatCrypto.instance.api
+  void generateOneTimeKeys({required int count}) => OpenVodozemac.instance.api
       .crateOlmOlmAccountGenerateOneTimeKeys(that: this, count: count);
 
   IdentityKeys identityKeys() =>
-      ChatCrypto.instance.api.crateOlmOlmAccountIdentityKeys(that: this);
+      OpenVodozemac.instance.api.crateOlmOlmAccountIdentityKeys(that: this);
 
   /// Marks every current one-time key and the fallback key as published.
   void markKeysAsPublished() =>
-      ChatCrypto.instance.api.crateOlmOlmAccountMarkKeysAsPublished(that: this);
+      OpenVodozemac.instance.api.crateOlmOlmAccountMarkKeysAsPublished(that: this);
 
   /// The most one-time keys a device should keep published at once.
-  int maxNumberOfOneTimeKeys() => ChatCrypto.instance.api
+  int maxNumberOfOneTimeKeys() => OpenVodozemac.instance.api
       .crateOlmOlmAccountMaxNumberOfOneTimeKeys(that: this);
 
   /// The one-time keys not yet marked as published, oldest first.
   List<OneTimeKey> oneTimeKeys() =>
-      ChatCrypto.instance.api.crateOlmOlmAccountOneTimeKeys(that: this);
+      OpenVodozemac.instance.api.crateOlmOlmAccountOneTimeKeys(that: this);
 
   /// The account encrypted under a 32-byte key, for storage.
-  String pickle({required List<int> pickleKey}) => ChatCrypto.instance.api
+  String pickle({required List<int> pickleKey}) => OpenVodozemac.instance.api
       .crateOlmOlmAccountPickle(that: this, pickleKey: pickleKey);
 
   /// Signs `message` with the account's Ed25519 key.
-  String sign({required String message}) => ChatCrypto.instance.api
+  String sign({required String message}) => OpenVodozemac.instance.api
       .crateOlmOlmAccountSign(that: this, message: message);
 }
 
@@ -1618,34 +1618,34 @@ class OlmSessionImpl extends RustOpaque implements OlmSession {
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount:
-        ChatCrypto.instance.api.rust_arc_increment_strong_count_OlmSession,
+        OpenVodozemac.instance.api.rust_arc_increment_strong_count_OlmSession,
     rustArcDecrementStrongCount:
-        ChatCrypto.instance.api.rust_arc_decrement_strong_count_OlmSession,
+        OpenVodozemac.instance.api.rust_arc_decrement_strong_count_OlmSession,
     rustArcDecrementStrongCountPtr:
-        ChatCrypto.instance.api.rust_arc_decrement_strong_count_OlmSessionPtr,
+        OpenVodozemac.instance.api.rust_arc_decrement_strong_count_OlmSessionPtr,
   );
 
   /// Decrypts a message from the other device. A message that fails to
   /// decrypt leaves the session unchanged.
   String decrypt({required int messageType, required String ciphertext}) =>
-      ChatCrypto.instance.api.crateOlmOlmSessionDecrypt(
+      OpenVodozemac.instance.api.crateOlmOlmSessionDecrypt(
         that: this,
         messageType: messageType,
         ciphertext: ciphertext,
       );
 
-  OlmMessage encrypt({required String plaintext}) => ChatCrypto.instance.api
+  OlmMessage encrypt({required String plaintext}) => OpenVodozemac.instance.api
       .crateOlmOlmSessionEncrypt(that: this, plaintext: plaintext);
 
   /// Whether this session has decrypted a message from the other device.
   bool hasReceivedMessage() =>
-      ChatCrypto.instance.api.crateOlmOlmSessionHasReceivedMessage(that: this);
+      OpenVodozemac.instance.api.crateOlmOlmSessionHasReceivedMessage(that: this);
 
   /// The session encrypted under a 32-byte key, for storage.
-  String pickle({required List<int> pickleKey}) => ChatCrypto.instance.api
+  String pickle({required List<int> pickleKey}) => OpenVodozemac.instance.api
       .crateOlmOlmSessionPickle(that: this, pickleKey: pickleKey);
 
   /// The session's id, the same on both devices.
   String sessionId() =>
-      ChatCrypto.instance.api.crateOlmOlmSessionSessionId(that: this);
+      OpenVodozemac.instance.api.crateOlmOlmSessionSessionId(that: this);
 }

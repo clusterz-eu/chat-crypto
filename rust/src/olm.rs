@@ -19,7 +19,7 @@ use vodozemac::{Curve25519PublicKey, Ed25519PublicKey, Ed25519Signature};
 /// What failed. The text names the failure and never holds key material or
 /// message content, so it is safe to log.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum ChatCryptoError {
+pub enum OpenVodozemacError {
     #[error("the pickle key is not 32 bytes")]
     PickleKeyLength,
     #[error("the pickle does not open with this key")]
@@ -81,16 +81,16 @@ impl OlmAccount {
     }
 
     /// Opens an account pickled under the same 32-byte key.
-    pub fn from_pickle(pickle: String, pickle_key: Vec<u8>) -> Result<Self, ChatCryptoError> {
+    pub fn from_pickle(pickle: String, pickle_key: Vec<u8>) -> Result<Self, OpenVodozemacError> {
         let pickle = AccountPickle::from_encrypted(&pickle, pickle_key_array(&pickle_key)?)
-            .map_err(|_| ChatCryptoError::Pickle)?;
+            .map_err(|_| OpenVodozemacError::Pickle)?;
         Ok(Self {
             inner: Account::from_pickle(pickle),
         })
     }
 
     /// The account encrypted under a 32-byte key, for storage.
-    pub fn pickle(&self, pickle_key: Vec<u8>) -> Result<String, ChatCryptoError> {
+    pub fn pickle(&self, pickle_key: Vec<u8>) -> Result<String, OpenVodozemacError> {
         Ok(self.inner.pickle().encrypt(pickle_key_array(&pickle_key)?))
     }
 
@@ -165,7 +165,7 @@ impl OlmAccount {
         &self,
         identity_key: String,
         one_time_key: String,
-    ) -> Result<OlmSession, ChatCryptoError> {
+    ) -> Result<OlmSession, OpenVodozemacError> {
         let session = self
             .inner
             .create_outbound_session(
@@ -173,7 +173,7 @@ impl OlmAccount {
                 curve25519_key(&identity_key)?,
                 curve25519_key(&one_time_key)?,
             )
-            .map_err(|_| ChatCryptoError::SessionCreation)?;
+            .map_err(|_| OpenVodozemacError::SessionCreation)?;
         Ok(OlmSession { inner: session })
     }
 
@@ -185,9 +185,9 @@ impl OlmAccount {
         &mut self,
         identity_key: String,
         pre_key_message: String,
-    ) -> Result<(OlmSession, String), ChatCryptoError> {
-        let message =
-            PreKeyMessage::from_base64(&pre_key_message).map_err(|_| ChatCryptoError::Message)?;
+    ) -> Result<(OlmSession, String), OpenVodozemacError> {
+        let message = PreKeyMessage::from_base64(&pre_key_message)
+            .map_err(|_| OpenVodozemacError::Message)?;
         let created = self
             .inner
             .create_inbound_session(
@@ -195,8 +195,9 @@ impl OlmAccount {
                 curve25519_key(&identity_key)?,
                 &message,
             )
-            .map_err(|_| ChatCryptoError::SessionCreation)?;
-        let plaintext = String::from_utf8(created.plaintext).map_err(|_| ChatCryptoError::Utf8)?;
+            .map_err(|_| OpenVodozemacError::SessionCreation)?;
+        let plaintext =
+            String::from_utf8(created.plaintext).map_err(|_| OpenVodozemacError::Utf8)?;
         Ok((
             OlmSession {
                 inner: created.session,
@@ -213,16 +214,16 @@ pub struct OlmSession {
 
 impl OlmSession {
     /// Opens a session pickled under the same 32-byte key.
-    pub fn from_pickle(pickle: String, pickle_key: Vec<u8>) -> Result<Self, ChatCryptoError> {
+    pub fn from_pickle(pickle: String, pickle_key: Vec<u8>) -> Result<Self, OpenVodozemacError> {
         let pickle = SessionPickle::from_encrypted(&pickle, pickle_key_array(&pickle_key)?)
-            .map_err(|_| ChatCryptoError::Pickle)?;
+            .map_err(|_| OpenVodozemacError::Pickle)?;
         Ok(Self {
             inner: Session::from_pickle(pickle),
         })
     }
 
     /// The session encrypted under a 32-byte key, for storage.
-    pub fn pickle(&self, pickle_key: Vec<u8>) -> Result<String, ChatCryptoError> {
+    pub fn pickle(&self, pickle_key: Vec<u8>) -> Result<String, OpenVodozemacError> {
         Ok(self.inner.pickle().encrypt(pickle_key_array(&pickle_key)?))
     }
 
@@ -236,11 +237,11 @@ impl OlmSession {
         self.inner.has_received_message()
     }
 
-    pub fn encrypt(&mut self, plaintext: String) -> Result<OlmMessage, ChatCryptoError> {
+    pub fn encrypt(&mut self, plaintext: String) -> Result<OlmMessage, OpenVodozemacError> {
         let message = self
             .inner
             .encrypt(plaintext.as_bytes())
-            .map_err(|_| ChatCryptoError::Encryption)?;
+            .map_err(|_| OpenVodozemacError::Encryption)?;
         let (message_type, ciphertext) = message.to_parts();
         Ok(OlmMessage {
             message_type: message_type as u32,
@@ -254,15 +255,16 @@ impl OlmSession {
         &mut self,
         message_type: u32,
         ciphertext: String,
-    ) -> Result<String, ChatCryptoError> {
-        let bytes = vodozemac::base64_decode(&ciphertext).map_err(|_| ChatCryptoError::Message)?;
+    ) -> Result<String, OpenVodozemacError> {
+        let bytes =
+            vodozemac::base64_decode(&ciphertext).map_err(|_| OpenVodozemacError::Message)?;
         let message = VodozemacMessage::from_parts(message_type as usize, &bytes)
-            .map_err(|_| ChatCryptoError::Message)?;
+            .map_err(|_| OpenVodozemacError::Message)?;
         let plaintext = self
             .inner
             .decrypt(&message)
-            .map_err(|_| ChatCryptoError::Decryption)?;
-        String::from_utf8(plaintext).map_err(|_| ChatCryptoError::Utf8)
+            .map_err(|_| OpenVodozemacError::Decryption)?;
+        String::from_utf8(plaintext).map_err(|_| OpenVodozemacError::Utf8)
     }
 }
 
@@ -278,12 +280,12 @@ pub fn verify_signature(signing_key: String, message: String, signature: String)
     key.verify(message.as_bytes(), &signature).is_ok()
 }
 
-fn pickle_key_array(pickle_key: &[u8]) -> Result<&[u8; 32], ChatCryptoError> {
+fn pickle_key_array(pickle_key: &[u8]) -> Result<&[u8; 32], OpenVodozemacError> {
     pickle_key
         .try_into()
-        .map_err(|_| ChatCryptoError::PickleKeyLength)
+        .map_err(|_| OpenVodozemacError::PickleKeyLength)
 }
 
-fn curve25519_key(key: &str) -> Result<Curve25519PublicKey, ChatCryptoError> {
-    Curve25519PublicKey::from_base64(key).map_err(|_| ChatCryptoError::Key)
+fn curve25519_key(key: &str) -> Result<Curve25519PublicKey, OpenVodozemacError> {
+    Curve25519PublicKey::from_base64(key).map_err(|_| OpenVodozemacError::Key)
 }

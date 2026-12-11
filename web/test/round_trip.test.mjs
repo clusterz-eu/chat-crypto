@@ -1,5 +1,5 @@
 // Runs against the packed package installed beside this file, as an app
-// would use it. CHAT_CRYPTO_VECTORS names the output of
+// would use it. OPEN_VODOZEMAC_VECTORS names the output of
 // `cargo run --example vectors`; without it that test is skipped.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -10,10 +10,10 @@ import {
   OlmAccount,
   OlmSession,
   verifySignature,
-} from 'chat-crypto';
+} from 'open-vodozemac';
 
 initSync({
-  module: await readFile(new URL(import.meta.resolve('chat-crypto/chat_crypto_bg.wasm'))),
+  module: await readFile(new URL(import.meta.resolve('open-vodozemac/open_vodozemac_bg.wasm'))),
 });
 
 const pickleKey = Uint8Array.from({ length: 32 }, (_, i) => i);
@@ -70,9 +70,9 @@ test('failures throw with a message that names them', () => {
   assert.throws(() => new OlmAccount().pickle(new Uint8Array(31)), /not 32 bytes/);
 });
 
-const vectorsPath = process.env.CHAT_CRYPTO_VECTORS;
+const vectorsPath = process.env.OPEN_VODOZEMAC_VECTORS;
 
-test('opens what the Rust build made', { skip: !vectorsPath && 'CHAT_CRYPTO_VECTORS is not set' }, async () => {
+test('opens what the Rust build made', { skip: !vectorsPath && 'OPEN_VODOZEMAC_VECTORS is not set' }, async () => {
   const vectors = JSON.parse(await readFile(vectorsPath, 'utf8'));
   const key = Uint8Array.from(vectors.pickleKey);
 

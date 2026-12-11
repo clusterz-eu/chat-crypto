@@ -20,7 +20,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: android
-          path: dist/chat-crypto-android-*.zip
+          path: dist/open-vodozemac-android-*.zip
           if-no-files-found: error
 
   ios:
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: ios
-          path: dist/chat-crypto-ios-*.zip
+          path: dist/open-vodozemac-ios-*.zip
           if-no-files-found: error
 
   web:
@@ -68,11 +68,11 @@ jobs:
           mkdir "$RUNNER_TEMP/node"
           cd "$RUNNER_TEMP/node"
           npm init -y > /dev/null
-          npm install "$GITHUB_WORKSPACE"/dist/chat-crypto-*.tgz
+          npm install "$GITHUB_WORKSPACE"/dist/open-vodozemac-*.tgz
           cp "$GITHUB_WORKSPACE/web/test/round_trip.test.mjs" .
-          CHAT_CRYPTO_VECTORS="$RUNNER_TEMP/vectors.json" node --test
+          OPEN_VODOZEMAC_VECTORS="$RUNNER_TEMP/vectors.json" node --test
       - uses: actions/upload-artifact@v7
         with:
           name: web
-          path: dist/chat-crypto-*.tgz
+          path: dist/open-vodozemac-*.tgz
           if-no-files-found: error

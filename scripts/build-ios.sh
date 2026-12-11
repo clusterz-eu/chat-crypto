@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds ChatCrypto.xcframework, static libraries for iOS devices and the
+# Builds OpenVodozemac.xcframework, static libraries for iOS devices and the
 # simulator holding both the Dart and the Swift entry points, into
-# dist/chat-crypto-ios-<version>.zip. Runs on macOS with Xcode and the
+# dist/open-vodozemac-ios-<version>.zip. Runs on macOS with Xcode and the
 # aarch64-apple-ios, aarch64-apple-ios-sim and x86_64-apple-ios Rust targets.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -17,18 +17,18 @@ for target in aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios; do
 done
 
 lipo -create \
-  rust/target/aarch64-apple-ios-sim/release/libchat_crypto.a \
-  rust/target/x86_64-apple-ios/release/libchat_crypto.a \
-  -output "$out/simulator/libchat_crypto.a"
+  rust/target/aarch64-apple-ios-sim/release/libopen_vodozemac.a \
+  rust/target/x86_64-apple-ios/release/libopen_vodozemac.a \
+  -output "$out/simulator/libopen_vodozemac.a"
 xcodebuild -create-xcframework \
-  -library rust/target/aarch64-apple-ios/release/libchat_crypto.a \
-  -library "$out/simulator/libchat_crypto.a" \
-  -output "$out/ChatCrypto.xcframework"
+  -library rust/target/aarch64-apple-ios/release/libopen_vodozemac.a \
+  -library "$out/simulator/libopen_vodozemac.a" \
+  -output "$out/OpenVodozemac.xcframework"
 
-# flutter/ios/chat_crypto.podspec links these two paths.
+# flutter/ios/open_vodozemac.podspec links these two paths.
 for slice in ios-arm64 ios-arm64_x86_64-simulator; do
-  test -f "$out/ChatCrypto.xcframework/$slice/libchat_crypto.a"
+  test -f "$out/OpenVodozemac.xcframework/$slice/libopen_vodozemac.a"
 done
 
-(cd "$out" && zip -qry "../../dist/chat-crypto-ios-$version.zip" ChatCrypto.xcframework)
-echo "dist/chat-crypto-ios-$version.zip"
+(cd "$out" && zip -qry "../../dist/open-vodozemac-ios-$version.zip" OpenVodozemac.xcframework)
+echo "dist/open-vodozemac-ios-$version.zip"

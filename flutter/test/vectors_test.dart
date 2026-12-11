@@ -2,15 +2,15 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:chat_crypto/chat_crypto.dart';
+import 'package:open_vodozemac/open_vodozemac.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Opens state and messages made by the Rust build. CHAT_CRYPTO_VECTORS names
+/// Opens state and messages made by the Rust build. OPEN_VODOZEMAC_VECTORS names
 /// the output of `cargo run --example vectors`.
 void main() {
-  final path = Platform.environment['CHAT_CRYPTO_VECTORS'];
+  final path = Platform.environment['OPEN_VODOZEMAC_VECTORS'];
 
-  setUpAll(ChatCrypto.init);
+  setUpAll(OpenVodozemac.init);
 
   test(
     'opens what the Rust build made',
@@ -52,6 +52,6 @@ void main() {
         isTrue,
       );
     },
-    skip: path == null ? 'CHAT_CRYPTO_VECTORS is not set' : false,
+    skip: path == null ? 'OPEN_VODOZEMAC_VECTORS is not set' : false,
   );
 }

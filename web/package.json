@@ -1,26 +1,26 @@
 {
-  "name": "chat-crypto",
-  "version": "0.1.0",
-  "description": "Olm from vodozemac, the Matrix Foundation's audited Rust implementation, as WebAssembly for the browser.",
+  "name": "open-vodozemac",
+  "version": "0.2.0",
+  "description": "Olm from vodozemac, the Matrix.org Foundation's audited Rust implementation, as WebAssembly for the browser.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/clusterz-eu/chat-crypto.git"
+    "url": "git+https://github.com/clusterz-eu/open-vodozemac.git"
   },
   "type": "module",
-  "main": "chat_crypto.js",
-  "types": "chat_crypto.d.ts",
+  "main": "open_vodozemac.js",
+  "types": "open_vodozemac.d.ts",
   "exports": {
     ".": {
-      "types": "./chat_crypto.d.ts",
-      "default": "./chat_crypto.js"
+      "types": "./open_vodozemac.d.ts",
+      "default": "./open_vodozemac.js"
     },
-    "./chat_crypto_bg.wasm": "./chat_crypto_bg.wasm"
+    "./open_vodozemac_bg.wasm": "./open_vodozemac_bg.wasm"
   },
   "files": [
-    "chat_crypto.js",
-    "chat_crypto.d.ts",
-    "chat_crypto_bg.wasm",
-    "chat_crypto_bg.wasm.d.ts"
+    "open_vodozemac.js",
+    "open_vodozemac.d.ts",
+    "open_vodozemac_bg.wasm",
+    "open_vodozemac_bg.wasm.d.ts"
   ]
 }

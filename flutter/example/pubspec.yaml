@@ -1,5 +1,5 @@
-name: chat_crypto_example
-description: Runs the chat_crypto round trip on a phone or simulator.
+name: open_vodozemac_example
+description: Runs the open_vodozemac round trip on a phone or simulator.
 publish_to: none
 
 environment:
@@ -8,7 +8,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  chat_crypto:
+  open_vodozemac:
     path: ../
 
 dev_dependencies:

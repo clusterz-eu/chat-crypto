@@ -3,7 +3,7 @@ import Foundation
 /// Opens Olm messages in Swift, for an iOS PushKit handler that must decrypt
 /// before the Flutter engine has started. It takes the pickles and the
 /// pickle key the Dart side stores, and keeps nothing between calls.
-public enum ChatCrypto {
+public enum OpenVodozemac {
     /// A message opened with an existing session.
     public struct Decrypted {
         public let plaintext: String
@@ -25,14 +25,14 @@ public enum ChatCrypto {
         sessionPickle: String, pickleKey: Data, messageType: Int, ciphertext: String
     ) throws -> Decrypted {
         guard let messageType = UInt32(exactly: messageType) else {
-            throw ChatCryptoError.message
+            throw OpenVodozemacError.message
         }
-        var plaintext = ChatCryptoBytes()
-        var session = ChatCryptoBytes()
+        var plaintext = OpenVodozemacBytes()
+        var session = OpenVodozemacBytes()
         let status = withBytes(sessionPickle) { pickle in
             withBytes(pickleKey) { key in
                 withBytes(ciphertext) { message in
-                    chat_crypto_session_decrypt(
+                    open_vodozemac_session_decrypt(
                         pickle.baseAddress, pickle.count, key.baseAddress, key.count,
                         messageType, message.baseAddress, message.count,
                         &plaintext, &session)
@@ -48,14 +48,14 @@ public enum ChatCrypto {
     public static func createInboundSession(
         accountPickle: String, pickleKey: Data, identityKey: String, preKeyMessage: String
     ) throws -> Inbound {
-        var plaintext = ChatCryptoBytes()
-        var session = ChatCryptoBytes()
-        var account = ChatCryptoBytes()
+        var plaintext = OpenVodozemacBytes()
+        var session = OpenVodozemacBytes()
+        var account = OpenVodozemacBytes()
         let status = withBytes(accountPickle) { pickle in
             withBytes(pickleKey) { key in
                 withBytes(identityKey) { identity in
                     withBytes(preKeyMessage) { message in
-                        chat_crypto_account_create_inbound_session(
+                        open_vodozemac_account_create_inbound_session(
                             pickle.baseAddress, pickle.count, key.baseAddress, key.count,
                             identity.baseAddress, identity.count,
                             message.baseAddress, message.count,
@@ -81,10 +81,10 @@ public enum ChatCrypto {
     }
 
     /// Frees what the C side returned, as text if the call succeeded.
-    private static func collect(_ status: Int32, _ outputs: [ChatCryptoBytes]) throws -> [String] {
-        defer { outputs.forEach(chat_crypto_bytes_free) }
+    private static func collect(_ status: Int32, _ outputs: [OpenVodozemacBytes]) throws -> [String] {
+        defer { outputs.forEach(open_vodozemac_bytes_free) }
         guard status == 0 else {
-            throw ChatCryptoError(rawValue: status) ?? .internalFailure
+            throw OpenVodozemacError(rawValue: status) ?? .internalFailure
         }
         return outputs.map { bytes in
             String(decoding: UnsafeBufferPointer(start: bytes.data, count: bytes.len), as: UTF8.self)
@@ -94,7 +94,7 @@ public enum ChatCrypto {
 
 /// What failed, as the Rust library reports it. None of it carries key
 /// material or message content.
-public enum ChatCryptoError: Int32, Error {
+public enum OpenVodozemacError: Int32, Error {
     case pickleKeyLength = 1
     case pickle = 2
     case key = 3

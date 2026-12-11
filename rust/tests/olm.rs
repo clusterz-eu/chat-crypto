@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use chat_crypto::olm::{ChatCryptoError, OlmAccount, OlmSession, verify_signature};
+use open_vodozemac::olm::{OlmAccount, OlmSession, OpenVodozemacError, verify_signature};
 
 fn pickle_key() -> Vec<u8> {
     (100..132).collect()
@@ -88,7 +88,7 @@ fn a_first_message_sent_while_the_other_device_was_offline_opens() {
     assert_eq!(
         bob.create_inbound_session(alice.identity_keys().curve25519, sent[0].ciphertext.clone())
             .err(),
-        Some(ChatCryptoError::SessionCreation)
+        Some(OpenVodozemacError::SessionCreation)
     );
 }
 
@@ -193,15 +193,15 @@ fn a_pickle_opens_only_with_its_own_32_byte_key() {
 
     assert_eq!(
         OlmAccount::from_pickle(pickle.clone(), other_key).err(),
-        Some(ChatCryptoError::Pickle)
+        Some(OpenVodozemacError::Pickle)
     );
     assert_eq!(
         OlmAccount::from_pickle(pickle, vec![7; 31]).err(),
-        Some(ChatCryptoError::PickleKeyLength)
+        Some(OpenVodozemacError::PickleKeyLength)
     );
     assert_eq!(
         account.pickle(vec![7; 33]).err(),
-        Some(ChatCryptoError::PickleKeyLength)
+        Some(OpenVodozemacError::PickleKeyLength)
     );
 }
 
@@ -212,7 +212,7 @@ fn bad_input_is_an_error_and_a_failed_decrypt_changes_nothing() {
         alice
             .create_outbound_session("not a key".into(), "nor this".into())
             .err(),
-        Some(ChatCryptoError::Key)
+        Some(OpenVodozemacError::Key)
     );
 
     let message = alice_session.encrypt("intact".into()).unwrap();
@@ -223,11 +223,11 @@ fn bad_input_is_an_error_and_a_failed_decrypt_changes_nothing() {
 
     assert_eq!(
         alice_session.decrypt(2, reply.ciphertext.clone()).err(),
-        Some(ChatCryptoError::Message)
+        Some(OpenVodozemacError::Message)
     );
     assert_eq!(
         alice_session.decrypt(1, "%%%".into()).err(),
-        Some(ChatCryptoError::Message)
+        Some(OpenVodozemacError::Message)
     );
     let mut tampered = reply.ciphertext.clone().into_bytes();
     let last = tampered.len() - 2;
@@ -236,7 +236,7 @@ fn bad_input_is_an_error_and_a_failed_decrypt_changes_nothing() {
         alice_session
             .decrypt(1, String::from_utf8(tampered).unwrap())
             .err(),
-        Some(ChatCryptoError::Decryption)
+        Some(OpenVodozemacError::Decryption)
     );
     assert_eq!(
         alice_session

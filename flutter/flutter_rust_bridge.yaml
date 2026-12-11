@@ -1,7 +1,7 @@
 rust_input: crate::olm
 rust_root: ../rust/
 dart_output: lib/src/rust
-dart_entrypoint_class_name: ChatCrypto
+dart_entrypoint_class_name: OpenVodozemac
 add_mod_to_lib: false
 default_dart_async: false
 web: false

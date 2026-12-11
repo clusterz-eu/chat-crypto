@@ -2,7 +2,7 @@
 //! opens here and the conversation continues in both directions.
 #![cfg(not(target_family = "wasm"))]
 
-use chat_crypto::olm::{OlmAccount, OlmSession, verify_signature};
+use open_vodozemac::olm::{OlmAccount, OlmSession, verify_signature};
 use vodozemac_0_10::olm::{Account, OlmMessage, SessionConfig};
 
 const KEY: [u8; 32] = [42; 32];

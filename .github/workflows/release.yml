@@ -54,7 +54,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           (cd dist && sha256sum -- * > SHA256SUMS)
-          grep -E "  chat-crypto-(android|ios)-$VERSION\.zip$" dist/SHA256SUMS > flutter/binaries.sha256
+          grep -E "  open-vodozemac-(android|ios)-$VERSION\.zip$" dist/SHA256SUMS > flutter/binaries.sha256
           test "$(wc -l < flutter/binaries.sha256)" -eq 2
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -62,11 +62,11 @@ jobs:
           git commit -m "chore(release): record v$VERSION binary checksums"
           git tag "v$VERSION"
           git push --atomic origin HEAD:refs/heads/main "refs/tags/v$VERSION"
-          gh release create "v$VERSION" dist/* --verify-tag --title "v$VERSION" --notes "Prebuilt binaries for chat-crypto v$VERSION.
+          gh release create "v$VERSION" dist/* --verify-tag --title "v$VERSION" --notes "Prebuilt binaries for open-vodozemac v$VERSION.
 
-          - chat-crypto-android-$VERSION.zip: libchat_crypto.so for arm64-v8a, armeabi-v7a and x86_64
-          - chat-crypto-ios-$VERSION.zip: ChatCrypto.xcframework for iOS devices and the simulator
-          - chat-crypto-$VERSION.tgz: the WebAssembly package
+          - open-vodozemac-android-$VERSION.zip: libopen_vodozemac.so for arm64-v8a, armeabi-v7a and x86_64
+          - open-vodozemac-ios-$VERSION.zip: OpenVodozemac.xcframework for iOS devices and the simulator
+          - open-vodozemac-$VERSION.tgz: the WebAssembly package
           - SHA256SUMS
 
           A Flutter app depends on the tag; its Android and iOS builds download these files and check them against flutter/binaries.sha256 at the tag. See the README."

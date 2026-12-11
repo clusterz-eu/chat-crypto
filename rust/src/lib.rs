@@ -1,4 +1,4 @@
-//! Olm from vodozemac, the Matrix Foundation's audited Rust implementation,
+//! Olm from vodozemac, the Matrix.org Foundation's audited Rust implementation,
 //! bound for Flutter (Dart), Swift and the web (WebAssembly).
 //!
 //! [`olm`] is the whole API. Every call passes through to vodozemac; this crate

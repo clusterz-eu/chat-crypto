@@ -1,14 +1,18 @@
-# chat-crypto
+# open-vodozemac
 
-End-to-end encryption with Olm for Flutter apps on Android and iOS, for
-Swift code on iOS, and for web pages.
+Apache-2.0 bindings to vodozemac, the Matrix.org Foundation's audited Olm
+library, for Flutter, Swift and the web: a permissive alternative to the
+AGPL-3.0 Dart bindings. Unofficial; not made or endorsed by the Matrix.org
+Foundation.
 
-chat-crypto binds [vodozemac](https://github.com/matrix-org/vodozemac), the
-Matrix Foundation's Rust implementation of Olm. vodozemac has been audited by
-Least Authority; its README links the report. chat-crypto adds no
-cryptography of its own: every key, signature, encryption, decryption and
-pickle comes from vodozemac. The Rust crate only carries vodozemac's calls to
-Dart, Swift and JavaScript.
+open-vodozemac binds [vodozemac](https://github.com/matrix-org/vodozemac), the
+Rust implementation of Olm. vodozemac has been audited by Least Authority; its
+README links the report. open-vodozemac adds no cryptography of its own: every
+key, signature, encryption, decryption and pickle comes from vodozemac. The
+Rust crate only carries vodozemac's calls to Dart, Swift and JavaScript.
+
+It gives Flutter apps on Android and iOS, Swift code on iOS, and web pages
+Olm for end-to-end encryption.
 
 | | Version |
 |---|---|
@@ -38,10 +42,10 @@ Depend on a release tag:
 
 ```yaml
 dependencies:
-  chat_crypto:
+  open_vodozemac:
     git:
-      url: https://github.com/clusterz-eu/chat-crypto.git
-      ref: v0.1.0
+      url: https://github.com/clusterz-eu/open-vodozemac.git
+      ref: v0.2.0
       path: flutter
 ```
 
@@ -59,9 +63,9 @@ app's builder needs no Rust toolchain.
   WebAssembly package below.
 
 ```dart
-import 'package:chat_crypto/chat_crypto.dart';
+import 'package:open_vodozemac/open_vodozemac.dart';
 
-await ChatCrypto.init(); // once, before anything else
+await OpenVodozemac.init(); // once, before anything else
 
 final account = OlmAccount();
 account.generateOneTimeKeys(count: 20);
@@ -85,8 +89,8 @@ final (inbound, plaintext) = theirAccount.createInboundSession(
 );
 ```
 
-Failures are thrown as `ChatCryptoError` values, such as
-`ChatCryptoError.decryption`.
+Failures are thrown as `OpenVodozemacError` values, such as
+`OpenVodozemacError.decryption`.
 
 ## Swift (an iOS PushKit handler)
 
@@ -97,16 +101,16 @@ stores. Where they live, for example a Keychain item both sides can read, is
 up to the app.
 
 ```swift
-import chat_crypto
+import open_vodozemac
 
 // A message on an existing session:
-let opened = try ChatCrypto.decrypt(
+let opened = try OpenVodozemac.decrypt(
     sessionPickle: sessionPickle, pickleKey: pickleKey,
     messageType: messageType, ciphertext: ciphertext)
 // opened.plaintext, and opened.sessionPickle: the session after decrypting
 
 // A first message from a device with no session yet:
-let inbound = try ChatCrypto.createInboundSession(
+let inbound = try OpenVodozemac.createInboundSession(
     accountPickle: accountPickle, pickleKey: pickleKey,
     identityKey: senderIdentityKey, preKeyMessage: ciphertext)
 // inbound.plaintext, inbound.sessionPickle, inbound.accountPickle
@@ -114,7 +118,7 @@ let inbound = try ChatCrypto.createInboundSession(
 
 The Swift entry point stores nothing. If the handler does not save the
 pickles it gets back, the Dart side can still open the same message later
-from the state it has. Failures are thrown as `ChatCryptoError`.
+from the state it has. Failures are thrown as `OpenVodozemacError`.
 
 ## Web (WebAssembly, for example in Next.js)
 
@@ -123,7 +127,7 @@ Depend on the release's package:
 ```json
 {
   "dependencies": {
-    "chat-crypto": "https://github.com/clusterz-eu/chat-crypto/releases/download/v0.1.0/chat-crypto-0.1.0.tgz"
+    "open-vodozemac": "https://github.com/clusterz-eu/open-vodozemac/releases/download/v0.2.0/open-vodozemac-0.2.0.tgz"
   }
 }
 ```
@@ -134,9 +138,9 @@ needed to build the page.
 ```js
 'use client';
 
-import init, { OlmAccount } from 'chat-crypto';
+import init, { OlmAccount } from 'open-vodozemac';
 
-await init(); // fetches chat_crypto_bg.wasm, which the bundler emits
+await init(); // fetches open_vodozemac_bg.wasm, which the bundler emits
 
 const account = new OlmAccount();
 const inbound = account.createInboundSession(senderIdentityKey, ciphertext);
@@ -152,10 +156,10 @@ message names what failed.
 
 Each release on GitHub has four files:
 
-- `chat-crypto-android-<version>.zip`: `libchat_crypto.so` for each Android ABI.
-- `chat-crypto-ios-<version>.zip`: `ChatCrypto.xcframework`, static
+- `open-vodozemac-android-<version>.zip`: `libopen_vodozemac.so` for each Android ABI.
+- `open-vodozemac-ios-<version>.zip`: `OpenVodozemac.xcframework`, static
   libraries for iOS devices and the simulator.
-- `chat-crypto-<version>.tgz`: the WebAssembly package.
+- `open-vodozemac-<version>.tgz`: the WebAssembly package.
 - `SHA256SUMS`.
 
 To make a release, set the version in `rust/Cargo.toml`,
