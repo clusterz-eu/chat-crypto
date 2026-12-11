@@ -1,0 +1,78 @@
+name: Release
+
+# Run from main with the version already set in rust/Cargo.toml,
+# flutter/pubspec.yaml and web/package.json. The workflow builds the
+# binaries, commits their checksums to flutter/binaries.sha256, tags that
+# commit vX.Y.Z, publishes the GitHub Release, and then builds apps from it.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release, for example 0.1.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Versions agree and the tag is new
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          grep -qx "version = \"$VERSION\"" rust/Cargo.toml
+          grep -qx "version: $VERSION" flutter/pubspec.yaml
+          test "$(jq -r .version web/package.json)" = "$VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION"; then
+            echo "v$VERSION already exists" >&2
+            exit 1
+          fi
+
+  build:
+    needs: check
+    uses: ./.github/workflows/build.yml
+
+  publish:
+    name: Tag and publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Commit the checksums, tag and publish
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum -- * > SHA256SUMS)
+          grep -E "  chat-crypto-(android|ios)-$VERSION\.zip$" dist/SHA256SUMS > flutter/binaries.sha256
+          test "$(wc -l < flutter/binaries.sha256)" -eq 2
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flutter/binaries.sha256
+          git commit -m "chore(release): record v$VERSION binary checksums"
+          git tag "v$VERSION"
+          git push origin HEAD:refs/heads/main "refs/tags/v$VERSION"
+          gh release create "v$VERSION" dist/* --verify-tag --title "v$VERSION" --notes "Prebuilt binaries for chat-crypto v$VERSION.
+
+          - chat-crypto-android-$VERSION.zip: libchat_crypto.so for arm64-v8a, armeabi-v7a and x86_64
+          - chat-crypto-ios-$VERSION.zip: ChatCrypto.xcframework for iOS devices and the simulator
+          - chat-crypto-$VERSION.tgz: the WebAssembly package
+          - SHA256SUMS
+
+          A Flutter app depends on the tag; its Android and iOS builds download these files and check them against flutter/binaries.sha256 at the tag. See the README."
+
+  consumers:
+    needs: publish
+    uses: ./.github/workflows/consumers.yml
+    with:
+      tag: v${{ inputs.version }}

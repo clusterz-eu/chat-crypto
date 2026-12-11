@@ -1,0 +1,18 @@
+name: chat_crypto_example
+description: Runs the chat_crypto round trip on a phone or simulator.
+publish_to: none
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  chat_crypto:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter

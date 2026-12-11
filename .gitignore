@@ -1,0 +1,18 @@
+.DS_Store
+
+# Rust and build output
+/rust/target/
+/build/
+/dist/
+/web/pkg/
+
+# Flutter
+.dart_tool/
+/flutter/build/
+/flutter/pubspec.lock
+# Release binaries the podspec downloads when the package is used from here.
+/flutter/ios/Frameworks/
+# The example app's platform folders are made by `flutter create` when needed.
+/flutter/example/*
+!/flutter/example/pubspec.yaml
+!/flutter/example/integration_test/

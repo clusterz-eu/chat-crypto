@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Rust tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --features swift -- -D warnings
+      - run: cargo test --features swift
+
+  dart:
+    name: Dart binding
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+      - name: Install flutter_rust_bridge_codegen 2.13.0
+        run: |
+          archive=flutter_rust_bridge_codegen-x86_64-unknown-linux-gnu-v2.13.0.tgz
+          curl -sSfL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/fzyzcjy/flutter_rust_bridge/releases/download/v2.13.0/$archive"
+          echo "1bb088e6ea42782848ea6507ab745371dbde58c83abef137d3e1e68ce510d45b  $RUNNER_TEMP/$archive" \
+            | sha256sum --check
+          mkdir "$RUNNER_TEMP/frb"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/frb"
+          echo "$RUNNER_TEMP/frb" >> "$GITHUB_PATH"
+      - name: The committed bindings match rust/src/olm.rs
+        working-directory: flutter
+        run: |
+          flutter pub get
+          # With CARGO_MANIFEST_DIR set the generator reads the sources
+          # instead of expanding macros through a compiler; the API has none.
+          CARGO_MANIFEST_DIR="$GITHUB_WORKSPACE/rust" flutter_rust_bridge_codegen generate
+          # The generator formats Rust as edition 2018; the crate is 2024.
+          (cd ../rust && cargo fmt)
+          git status --porcelain
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Keep the regenerated bindings
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: regenerated-bindings
+          path: |
+            flutter/lib/src/rust/
+            rust/src/frb_generated.rs
+      - name: Build the host library and the test vectors
+        working-directory: rust
+        run: |
+          cargo build --release --features dart
+          cargo run --release --features dart --example vectors > "$RUNNER_TEMP/vectors.json"
+      - run: flutter analyze lib test
+        working-directory: flutter
+      - run: flutter test
+        working-directory: flutter
+        env:
+          CHAT_CRYPTO_VECTORS: ${{ runner.temp }}/vectors.json
+
+  swift:
+    name: Swift entry point
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build the host library and the test vectors
+        working-directory: rust
+        run: |
+          cargo build --release --features swift
+          cargo run --release --features swift --example vectors > "$RUNNER_TEMP/vectors.json"
+      - name: Open the vectors from Swift
+        run: |
+          swiftc -O -import-objc-header flutter/ios/Classes/chat_crypto_ffi.h \
+            flutter/ios/Classes/ChatCrypto.swift flutter/ios/Tests/main.swift \
+            rust/target/release/libchat_crypto.a -o "$RUNNER_TEMP/swift-test"
+          "$RUNNER_TEMP/swift-test" "$RUNNER_TEMP/vectors.json"
+
+  binaries:
+    name: Binaries
+    uses: ./.github/workflows/build.yml

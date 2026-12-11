@@ -1,0 +1,78 @@
+name: Build binaries
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android libraries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android
+      - run: cargo install cargo-ndk --version 4.1.2 --locked
+      - run: ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME" scripts/build-android.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: dist/chat-crypto-android-*.zip
+          if-no-files-found: error
+
+  ios:
+    name: iOS XCFramework
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios, aarch64-apple-ios-sim, x86_64-apple-ios
+      - run: scripts/build-ios.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios
+          path: dist/chat-crypto-ios-*.zip
+          if-no-files-found: error
+
+  web:
+    name: WebAssembly package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Install wasm-bindgen-cli 0.2.130
+        run: |
+          archive=wasm-bindgen-0.2.130-x86_64-unknown-linux-musl.tar.gz
+          curl -sSfL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/$archive"
+          echo "9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f  $RUNNER_TEMP/$archive" \
+            | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+      - run: cargo clippy --target wasm32-unknown-unknown --lib --features wasm -- -D warnings
+        working-directory: rust
+      - run: scripts/build-web.sh
+      - name: Test the packed package in Node
+        run: |
+          cargo run --manifest-path rust/Cargo.toml --release --example vectors > "$RUNNER_TEMP/vectors.json"
+          mkdir "$RUNNER_TEMP/node"
+          cd "$RUNNER_TEMP/node"
+          npm init -y > /dev/null
+          npm install "$GITHUB_WORKSPACE"/dist/chat-crypto-*.tgz
+          cp "$GITHUB_WORKSPACE/web/test/round_trip.test.mjs" .
+          CHAT_CRYPTO_VECTORS="$RUNNER_TEMP/vectors.json" node --test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: dist/chat-crypto-*.tgz
+          if-no-files-found: error

@@ -1,0 +1,63 @@
+// Packages chat-crypto's prebuilt Android libraries; nothing is compiled
+// here. The libraries for this package version are downloaded from its GitHub
+// Release and checked against the SHA-256 recorded in ../binaries.sha256 at
+// the same release tag, so an app's builder needs no Rust toolchain.
+
+import java.security.MessageDigest
+import java.util.zip.ZipInputStream
+
+group = "eu.clusterz.chatcrypto"
+version = "1.0"
+
+apply plugin: "com.android.library"
+
+def packageVersion = (file("../pubspec.yaml").text =~ /(?m)^version:\s*(\S+)/)[0][1]
+def archive = "chat-crypto-android-${packageVersion}.zip"
+def checksums = file("../binaries.sha256")
+def expected = checksums.exists()
+    ? checksums.readLines().collect { it.trim().split(/\s+/) }.find { it.size() == 2 && it[1] == archive }?.getAt(0)
+    : null
+if (expected == null) {
+    throw new GradleException("chat_crypto: binaries.sha256 records no ${archive}. " +
+        "Depend on a release tag of chat-crypto, such as ref: v${packageVersion}.")
+}
+
+def nativeLibraries = layout.buildDirectory.dir("chat-crypto/${packageVersion}").get().asFile
+def verified = new File(nativeLibraries, ".sha256")
+if (!verified.exists() || verified.text.trim() != expected) {
+    def url = "https://github.com/clusterz-eu/chat-crypto/releases/download/v${packageVersion}/${archive}"
+    def bytes = URI.create(url).toURL().openStream().withCloseable { it.readAllBytes() }
+    def actual = MessageDigest.getInstance("SHA-256").digest(bytes).encodeHex().toString()
+    if (actual != expected) {
+        throw new GradleException("chat_crypto: ${archive} has SHA-256 ${actual}, " +
+            "but binaries.sha256 records ${expected}.")
+    }
+    project.delete(nativeLibraries)
+    new ZipInputStream(new ByteArrayInputStream(bytes)).withCloseable { zip ->
+        for (def entry = zip.nextEntry; entry != null; entry = zip.nextEntry) {
+            def target = new File(nativeLibraries, entry.name)
+            if (entry.directory) {
+                target.mkdirs()
+            } else {
+                target.parentFile.mkdirs()
+                target.bytes = zip.readAllBytes()
+            }
+        }
+    }
+    verified.text = expected
+}
+
+android {
+    namespace = "eu.clusterz.chatcrypto"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 21
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDir(new File(nativeLibraries, "jniLibs"))
+        }
+    }
+}
