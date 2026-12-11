@@ -2,8 +2,7 @@
 
 Apache-2.0 bindings to vodozemac, the Matrix.org Foundation's audited Olm
 library, for Flutter, Swift and the web: a permissive alternative to the
-AGPL-3.0 Dart bindings. Unofficial; not made or endorsed by the Matrix.org
-Foundation.
+AGPL-3.0 Dart bindings.
 
 open-vodozemac binds [vodozemac](https://github.com/matrix-org/vodozemac), the
 Rust implementation of Olm. vodozemac has been audited by Least Authority; its
