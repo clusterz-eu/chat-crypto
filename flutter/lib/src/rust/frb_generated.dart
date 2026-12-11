@@ -13,7 +13,12 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// Main entrypoint of the Rust API
 class OpenVodozemac
-    extends BaseEntrypoint<OpenVodozemacApi, OpenVodozemacApiImpl, OpenVodozemacWire> {
+    extends
+        BaseEntrypoint<
+          OpenVodozemacApi,
+          OpenVodozemacApiImpl,
+          OpenVodozemacWire
+        > {
   @internal
   static final instance = OpenVodozemac._();
 
@@ -933,12 +938,6 @@ class OpenVodozemacApiImpl extends OpenVodozemacApiImplPlatform
   }
 
   @protected
-  OpenVodozemacError dco_decode_open_vodozemac_error(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return OpenVodozemacError.values[raw as int];
-  }
-
-  @protected
   int dco_decode_i_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
@@ -996,6 +995,12 @@ class OpenVodozemacApiImpl extends OpenVodozemacApiImplPlatform
       keyId: dco_decode_String(arr[0]),
       key: dco_decode_String(arr[1]),
     );
+  }
+
+  @protected
+  OpenVodozemacError dco_decode_open_vodozemac_error(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return OpenVodozemacError.values[raw as int];
   }
 
   @protected
@@ -1162,13 +1167,6 @@ class OpenVodozemacApiImpl extends OpenVodozemacApiImplPlatform
   }
 
   @protected
-  OpenVodozemacError sse_decode_open_vodozemac_error(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    var inner = sse_decode_i_32(deserializer);
-    return OpenVodozemacError.values[inner];
-  }
-
-  @protected
   int sse_decode_i_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getInt32();
@@ -1222,6 +1220,15 @@ class OpenVodozemacApiImpl extends OpenVodozemacApiImplPlatform
     var var_keyId = sse_decode_String(deserializer);
     var var_key = sse_decode_String(deserializer);
     return OneTimeKey(keyId: var_keyId, key: var_key);
+  }
+
+  @protected
+  OpenVodozemacError sse_decode_open_vodozemac_error(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return OpenVodozemacError.values[inner];
   }
 
   @protected
@@ -1400,15 +1407,6 @@ class OpenVodozemacApiImpl extends OpenVodozemacApiImplPlatform
   }
 
   @protected
-  void sse_encode_open_vodozemac_error(
-    OpenVodozemacError self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.index, serializer);
-  }
-
-  @protected
   void sse_encode_i_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putInt32(self);
@@ -1467,6 +1465,15 @@ class OpenVodozemacApiImpl extends OpenVodozemacApiImplPlatform
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.keyId, serializer);
     sse_encode_String(self.key, serializer);
+  }
+
+  @protected
+  void sse_encode_open_vodozemac_error(
+    OpenVodozemacError self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
   }
 
   @protected
@@ -1535,8 +1542,10 @@ class OlmAccountImpl extends RustOpaque implements OlmAccount {
         OpenVodozemac.instance.api.rust_arc_increment_strong_count_OlmAccount,
     rustArcDecrementStrongCount:
         OpenVodozemac.instance.api.rust_arc_decrement_strong_count_OlmAccount,
-    rustArcDecrementStrongCountPtr:
-        OpenVodozemac.instance.api.rust_arc_decrement_strong_count_OlmAccountPtr,
+    rustArcDecrementStrongCountPtr: OpenVodozemac
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_OlmAccountPtr,
   );
 
   /// Opens a pre-key message from the device whose identity key is given.
@@ -1569,13 +1578,13 @@ class OlmAccountImpl extends RustOpaque implements OlmAccount {
       OpenVodozemac.instance.api.crateOlmOlmAccountFallbackKey(that: this);
 
   /// Forgets the previous fallback key. Returns whether there was one.
-  bool forgetFallbackKey() =>
-      OpenVodozemac.instance.api.crateOlmOlmAccountForgetFallbackKey(that: this);
+  bool forgetFallbackKey() => OpenVodozemac.instance.api
+      .crateOlmOlmAccountForgetFallbackKey(that: this);
 
   /// Generates a fallback key, used when another device finds no one-time
   /// key left. The account keeps the previous one until it is forgotten.
-  void generateFallbackKey() =>
-      OpenVodozemac.instance.api.crateOlmOlmAccountGenerateFallbackKey(that: this);
+  void generateFallbackKey() => OpenVodozemac.instance.api
+      .crateOlmOlmAccountGenerateFallbackKey(that: this);
 
   /// Generates `count` one-time keys. The account holds a limited number and
   /// drops the oldest to make room.
@@ -1586,8 +1595,8 @@ class OlmAccountImpl extends RustOpaque implements OlmAccount {
       OpenVodozemac.instance.api.crateOlmOlmAccountIdentityKeys(that: this);
 
   /// Marks every current one-time key and the fallback key as published.
-  void markKeysAsPublished() =>
-      OpenVodozemac.instance.api.crateOlmOlmAccountMarkKeysAsPublished(that: this);
+  void markKeysAsPublished() => OpenVodozemac.instance.api
+      .crateOlmOlmAccountMarkKeysAsPublished(that: this);
 
   /// The most one-time keys a device should keep published at once.
   int maxNumberOfOneTimeKeys() => OpenVodozemac.instance.api
@@ -1621,8 +1630,10 @@ class OlmSessionImpl extends RustOpaque implements OlmSession {
         OpenVodozemac.instance.api.rust_arc_increment_strong_count_OlmSession,
     rustArcDecrementStrongCount:
         OpenVodozemac.instance.api.rust_arc_decrement_strong_count_OlmSession,
-    rustArcDecrementStrongCountPtr:
-        OpenVodozemac.instance.api.rust_arc_decrement_strong_count_OlmSessionPtr,
+    rustArcDecrementStrongCountPtr: OpenVodozemac
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_OlmSessionPtr,
   );
 
   /// Decrypts a message from the other device. A message that fails to
@@ -1638,8 +1649,8 @@ class OlmSessionImpl extends RustOpaque implements OlmSession {
       .crateOlmOlmSessionEncrypt(that: this, plaintext: plaintext);
 
   /// Whether this session has decrypted a message from the other device.
-  bool hasReceivedMessage() =>
-      OpenVodozemac.instance.api.crateOlmOlmSessionHasReceivedMessage(that: this);
+  bool hasReceivedMessage() => OpenVodozemac.instance.api
+      .crateOlmOlmSessionHasReceivedMessage(that: this);
 
   /// The session encrypted under a 32-byte key, for storage.
   String pickle({required List<int> pickleKey}) => OpenVodozemac.instance.api

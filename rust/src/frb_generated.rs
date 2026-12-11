@@ -1064,24 +1064,6 @@ impl SseDecode for bool {
     }
 }
 
-impl SseDecode for crate::olm::OpenVodozemacError {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <i32>::sse_decode(deserializer);
-        return match inner {
-            0 => crate::olm::OpenVodozemacError::PickleKeyLength,
-            1 => crate::olm::OpenVodozemacError::Pickle,
-            2 => crate::olm::OpenVodozemacError::Key,
-            3 => crate::olm::OpenVodozemacError::Message,
-            4 => crate::olm::OpenVodozemacError::Decryption,
-            5 => crate::olm::OpenVodozemacError::SessionCreation,
-            6 => crate::olm::OpenVodozemacError::Utf8,
-            7 => crate::olm::OpenVodozemacError::Encryption,
-            _ => unreachable!("Invalid variant for OpenVodozemacError: {}", inner),
-        };
-    }
-}
-
 impl SseDecode for i32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1145,6 +1127,24 @@ impl SseDecode for crate::olm::OneTimeKey {
         return crate::olm::OneTimeKey {
             key_id: var_keyId,
             key: var_key,
+        };
+    }
+}
+
+impl SseDecode for crate::olm::OpenVodozemacError {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::olm::OpenVodozemacError::PickleKeyLength,
+            1 => crate::olm::OpenVodozemacError::Pickle,
+            2 => crate::olm::OpenVodozemacError::Key,
+            3 => crate::olm::OpenVodozemacError::Message,
+            4 => crate::olm::OpenVodozemacError::Decryption,
+            5 => crate::olm::OpenVodozemacError::SessionCreation,
+            6 => crate::olm::OpenVodozemacError::Utf8,
+            7 => crate::olm::OpenVodozemacError::Encryption,
+            _ => unreachable!("Invalid variant for OpenVodozemacError: {}", inner),
         };
     }
 }
@@ -1278,33 +1278,6 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<OlmSession>> for OlmSession {
 }
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::olm::OpenVodozemacError {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        match self {
-            Self::PickleKeyLength => 0.into_dart(),
-            Self::Pickle => 1.into_dart(),
-            Self::Key => 2.into_dart(),
-            Self::Message => 3.into_dart(),
-            Self::Decryption => 4.into_dart(),
-            Self::SessionCreation => 5.into_dart(),
-            Self::Utf8 => 6.into_dart(),
-            Self::Encryption => 7.into_dart(),
-            _ => unreachable!(),
-        }
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::olm::OpenVodozemacError
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::olm::OpenVodozemacError>
-    for crate::olm::OpenVodozemacError
-{
-    fn into_into_dart(self) -> crate::olm::OpenVodozemacError {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::olm::IdentityKeys {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -1349,6 +1322,33 @@ impl flutter_rust_bridge::IntoDart for crate::olm::OneTimeKey {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::olm::OneTimeKey {}
 impl flutter_rust_bridge::IntoIntoDart<crate::olm::OneTimeKey> for crate::olm::OneTimeKey {
     fn into_into_dart(self) -> crate::olm::OneTimeKey {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::olm::OpenVodozemacError {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::PickleKeyLength => 0.into_dart(),
+            Self::Pickle => 1.into_dart(),
+            Self::Key => 2.into_dart(),
+            Self::Message => 3.into_dart(),
+            Self::Decryption => 4.into_dart(),
+            Self::SessionCreation => 5.into_dart(),
+            Self::Utf8 => 6.into_dart(),
+            Self::Encryption => 7.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::olm::OpenVodozemacError
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::olm::OpenVodozemacError>
+    for crate::olm::OpenVodozemacError
+{
+    fn into_into_dart(self) -> crate::olm::OpenVodozemacError {
         self
     }
 }
@@ -1403,28 +1403,6 @@ impl SseEncode for bool {
     }
 }
 
-impl SseEncode for crate::olm::OpenVodozemacError {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(
-            match self {
-                crate::olm::OpenVodozemacError::PickleKeyLength => 0,
-                crate::olm::OpenVodozemacError::Pickle => 1,
-                crate::olm::OpenVodozemacError::Key => 2,
-                crate::olm::OpenVodozemacError::Message => 3,
-                crate::olm::OpenVodozemacError::Decryption => 4,
-                crate::olm::OpenVodozemacError::SessionCreation => 5,
-                crate::olm::OpenVodozemacError::Utf8 => 6,
-                crate::olm::OpenVodozemacError::Encryption => 7,
-                _ => {
-                    unimplemented!("");
-                }
-            },
-            serializer,
-        );
-    }
-}
-
 impl SseEncode for i32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1473,6 +1451,28 @@ impl SseEncode for crate::olm::OneTimeKey {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.key_id, serializer);
         <String>::sse_encode(self.key, serializer);
+    }
+}
+
+impl SseEncode for crate::olm::OpenVodozemacError {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::olm::OpenVodozemacError::PickleKeyLength => 0,
+                crate::olm::OpenVodozemacError::Pickle => 1,
+                crate::olm::OpenVodozemacError::Key => 2,
+                crate::olm::OpenVodozemacError::Message => 3,
+                crate::olm::OpenVodozemacError::Decryption => 4,
+                crate::olm::OpenVodozemacError::SessionCreation => 5,
+                crate::olm::OpenVodozemacError::Utf8 => 6,
+                crate::olm::OpenVodozemacError::Encryption => 7,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 

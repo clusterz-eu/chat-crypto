@@ -110,19 +110,6 @@ abstract class OlmSession implements RustOpaqueInterface {
   String sessionId();
 }
 
-/// What failed. The text names the failure and never holds key material or
-/// message content, so it is safe to log.
-enum OpenVodozemacError {
-  pickleKeyLength,
-  pickle,
-  key,
-  message,
-  decryption,
-  sessionCreation,
-  utf8,
-  encryption,
-}
-
 /// A device's two public identity keys.
 class IdentityKeys {
   /// The Curve25519 key that sessions with this device are made from.
@@ -184,4 +171,17 @@ class OneTimeKey {
           runtimeType == other.runtimeType &&
           keyId == other.keyId &&
           key == other.key;
+}
+
+/// What failed. The text names the failure and never holds key material or
+/// message content, so it is safe to log.
+enum OpenVodozemacError {
+  pickleKeyLength,
+  pickle,
+  key,
+  message,
+  decryption,
+  sessionCreation,
+  utf8,
+  encryption,
 }

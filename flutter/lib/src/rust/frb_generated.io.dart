@@ -10,7 +10,8 @@ import 'frb_generated.dart';
 import 'olm.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
-abstract class OpenVodozemacApiImplPlatform extends BaseApiImpl<OpenVodozemacWire> {
+abstract class OpenVodozemacApiImplPlatform
+    extends BaseApiImpl<OpenVodozemacWire> {
   OpenVodozemacApiImplPlatform({
     required super.handler,
     required super.wire,
@@ -84,9 +85,6 @@ abstract class OpenVodozemacApiImplPlatform extends BaseApiImpl<OpenVodozemacWir
   OneTimeKey dco_decode_box_autoadd_one_time_key(dynamic raw);
 
   @protected
-  OpenVodozemacError dco_decode_open_vodozemac_error(dynamic raw);
-
-  @protected
   int dco_decode_i_32(dynamic raw);
 
   @protected
@@ -106,6 +104,9 @@ abstract class OpenVodozemacApiImplPlatform extends BaseApiImpl<OpenVodozemacWir
 
   @protected
   OneTimeKey dco_decode_one_time_key(dynamic raw);
+
+  @protected
+  OpenVodozemacError dco_decode_open_vodozemac_error(dynamic raw);
 
   @protected
   OneTimeKey? dco_decode_opt_box_autoadd_one_time_key(dynamic raw);
@@ -186,9 +187,6 @@ abstract class OpenVodozemacApiImplPlatform extends BaseApiImpl<OpenVodozemacWir
   OneTimeKey sse_decode_box_autoadd_one_time_key(SseDeserializer deserializer);
 
   @protected
-  OpenVodozemacError sse_decode_open_vodozemac_error(SseDeserializer deserializer);
-
-  @protected
   int sse_decode_i_32(SseDeserializer deserializer);
 
   @protected
@@ -208,6 +206,11 @@ abstract class OpenVodozemacApiImplPlatform extends BaseApiImpl<OpenVodozemacWir
 
   @protected
   OneTimeKey sse_decode_one_time_key(SseDeserializer deserializer);
+
+  @protected
+  OpenVodozemacError sse_decode_open_vodozemac_error(
+    SseDeserializer deserializer,
+  );
 
   @protected
   OneTimeKey? sse_decode_opt_box_autoadd_one_time_key(
@@ -301,12 +304,6 @@ abstract class OpenVodozemacApiImplPlatform extends BaseApiImpl<OpenVodozemacWir
   );
 
   @protected
-  void sse_encode_open_vodozemac_error(
-    OpenVodozemacError self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_i_32(int self, SseSerializer serializer);
 
   @protected
@@ -332,6 +329,12 @@ abstract class OpenVodozemacApiImplPlatform extends BaseApiImpl<OpenVodozemacWir
 
   @protected
   void sse_encode_one_time_key(OneTimeKey self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_open_vodozemac_error(
+    OpenVodozemacError self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_opt_box_autoadd_one_time_key(
